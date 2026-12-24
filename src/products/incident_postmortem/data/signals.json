@@ -1,0 +1,21 @@
+{
+  "_note": "Regular expressions tried in this order. The first match decides the kind. Edit for your team's wording.",
+  "kinds": {
+    "resolved": ["\\bresolved\\b", "all clear", "fully recovered", "incident (is )?(over|closed)", "back to normal"],
+    "mitigated": ["mitigated", "error rate (is )?(dropping|falling|down)", "recovering", "traffic (is )?(back|shifted)", "looks? (healthy|stable) (again|now)"],
+    "action": ["roll(ed|ing)? ?back", "restart(ed|ing)?", "scal(ed|ing) (up|out)", "revert(ed|ing)?", "failed? ?over", "disabl(ed|ing)", "increas(ed|ing)", "deploy(ed|ing)\\b", "appl(ied|ying)", "purg(ed|ing)"],
+    "escalated": ["paging\\b", "\\bpaged\\b", "escalat", "declar(e|ed|ing) (an? )?(incident|sev)", "joining", "bringing in"],
+    "detected": ["alert(ing|ed)?\\b", "pagerduty", "customers? (are )?(report|complain)", "seeing (errors|5\\d\\d|timeouts)", "is .* down\\?", "anyone else seeing"],
+    "impact": ["\\b(ERROR|FATAL|CRITICAL)\\b", "5\\d\\d errors", "timeouts?\\b", "connection refused", "out of memory", "\\bfailing\\b", "\\bdown\\b"],
+    "hypothesis": ["i think", "maybe", "might be", "suspect", "could be", "looks like", "theory"]
+  },
+  "factors": {
+    "Change or release": ["deploy", "release", "migration", "merged", "rollout", "feature flag"],
+    "Configuration": ["config", "setting", "env var", "limit was", "\\bttl\\b"],
+    "Capacity": ["pool", "exhaust", "out of memory", "\\bcpu\\b", "disk full", "queue (depth|length|backlog)", "rate limit"],
+    "Dependency": ["upstream", "third[- ]party", "vendor", "\\bdns\\b", "provider"],
+    "Monitoring gap": ["no alert", "didn't alert", "alert (was )?(muted|silenced|missing)", "customers? (report|complain|told)", "dashboard (was|is) (broken|missing)"],
+    "Process or access": ["no access", "permission", "runbook (is|was)? ?(out of date|missing|wrong)", "couldn't find", "who owns", "nobody knew"],
+    "Testing gap": ["no test", "staging (doesn't|didn't|has no)", "not covered", "worked in staging"]
+  }
+}

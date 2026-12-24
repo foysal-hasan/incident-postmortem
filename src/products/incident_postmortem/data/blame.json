@@ -1,0 +1,14 @@
+{
+  "_note": "Patterns are case-insensitive. {name} is replaced by the people seen in the timeline.",
+  "rules": [
+    {"id": "person-as-cause", "pattern": "\\b(?:{name})\\b(?:'s)?\\s+(?:\\w+\\s+)?(?:broke|caused|crashed|messed up|screwed up|forgot|failed(?! over)|neglected|ignored|missed|mistake|error|fault)", "ask": "Name the role and the conditions. What made this the reasonable action at the time?"},
+    {"id": "human-error", "pattern": "\\b(?:human|operator|user) error\\b|\\bpilot error\\b", "ask": "Human error is where the analysis starts. Which tool, default or check allowed it?"},
+    {"id": "counterfactual", "pattern": "\\b(?:should(?:n't| not)? have|could have|ought to have|if only)\\b", "ask": "This describes something that did not happen. What did people see and know at the time?"},
+    {"id": "character", "pattern": "\\b(?:careless|negligent|lazy|incompetent|sloppy|reckless|stupid|inattentive|complacent)\\b", "ask": "Remove the judgement. Describe the work conditions."},
+    {"id": "fault", "pattern": "\\b(?:at fault|to blame|(?:his|her|their|your) fault|responsible for the (?:outage|incident))\\b", "ask": "Describe the system conditions that combined."},
+    {"id": "hindsight", "pattern": "\\b(?:obviously|clearly|of course|simply had to|common sense)\\b", "ask": "It is clear now. What was visible then?"},
+    {"id": "forgot", "pattern": "\\b(?:forgot|neglected|failed) to\\b", "ask": "What would have reminded or prevented? A checklist, an alert, a safer default?"},
+    {"id": "root-cause", "pattern": "\\bthe root cause\\b", "ask": "Incidents rarely have one cause. List the contributing factors."}
+  ],
+  "weak_actions": ["be more careful", "pay (more )?attention", "remember to", "try to", "retrain", "improve communication", "be aware", "look into", "investigate"]
+}
