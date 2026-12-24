@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incident postmortem</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="incidents.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <a class="home" href="/" aria-label="All products">◂</a><strong>Incident postmortem</strong>
+  <nav aria-label="Main"><a href="#incidents">Incidents</a><a href="#actions">Actions</a><a href="#new">New review</a></nav>
+  <div class="who" id="who"></div>
+</header>
+<p id="message" role="status" aria-live="polite"></p>
+<main id="incidents-view" class="page" hidden>
+  <h1>Incidents</h1>
+  <div id="incidents"></div>
+</main>
+<main id="actions-view" class="page wide" hidden>
+  <h1>Actions from every incident</h1>
+  <p id="counts"></p>
+  <label>Show <select id="show"><option value="open">Open</option><option value="overdue">Overdue</option><option value="all">All</option></select></label>
+  <div id="all-actions"></div>
+</main>
+<main id="new-view" class="page" hidden>
+  <h1>New review</h1>
+  <p class="soft">Paste copied Slack text, a Slack JSON export, or logs with ISO timestamps. Passwords, keys and tokens that we recognize are removed before saving. Check your text for others first.</p>
+  <form id="new-form" class="stack">
+    <label>Title <input name="title" required maxlength="200"></label>
+    <label>Severity <select name="severity"><option>SEV1</option><option>SEV2</option><option selected>SEV3</option><option>SEV4</option></select></label>
+    <div id="sources"></div>
+    <div class="row"><button class="main">Build timeline</button><button type="button" id="add-source">Add another source</button></div>
+  </form>
+</main>
+<main id="incident-view" class="page wide" hidden>
+  <h1 id="title"></h1>
+  <div class="row">
+    <strong id="severity" class="severity"></strong>
+    <a id="export" class="button">Download Markdown</a>
+    <button id="delete" type="button">Delete</button>
+  </div>
+  <div id="state"></div>
+  <div id="ready" hidden>
+    <dl id="measures" class="measures"></dl>
+    <div class="two">
+      <section aria-labelledby="timeline-title">
+        <h2 id="timeline-title">Timeline (UTC)</h2>
+        <p class="soft">Kinds are guessed from keywords. Correct them here and the times update.</p>
+        <ol id="timeline"></ol>
+        <button id="more-events" type="button">Show more events</button>
+      </section>
+      <section aria-labelledby="report-title">
+        <h2 id="report-title">Report</h2>
+        <div id="report"></div>
+      </section>
+    </div>
+    <h2>Actions</h2>
+    <div id="incident-actions"></div>
+    <form id="action-form" class="row">
+      <input name="title" required maxlength="500" placeholder="New action" aria-label="New action">
+      <button>Add action</button>
+    </form>
+  </div>
+</main>
+</body>
+</html>
